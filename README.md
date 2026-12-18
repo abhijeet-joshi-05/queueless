@@ -1,7 +1,11 @@
 # QueueLess
 
-A virtual token and queue management website for small businesses such as clinics, salons and repair centres.
+Thank you for visiting! QueueLess is a virtual token and queue management website for small businesses such as clinics, salons and repair centres.
 Customers take a digital token from their phone and see their position and waiting time. Business owners run the queue from one dashboard.
+
+> **Project status: ongoing.** This project is still under development and some changes are still being made. Some features, files and instructions may change over time. Thank you for your patience, and your feedback is always welcome.
+>
+> **Planned change:** The project currently uses **SQLite** (default) or **MySQL** as its database. We plan to move to **PostgreSQL** in a future update.
 
 ## Features
 - Customer and business owner accounts
@@ -17,7 +21,7 @@ Customers take a digital token from their phone and see their position and waiti
 | --- | --- |
 | Backend | Python, Django |
 | Frontend | Django HTML templates, our own CSS, plain JavaScript |
-| Database | SQLite (default) or MySQL |
+| Database | SQLite (default) or MySQL (planned move to PostgreSQL) |
 | Email | SMTP through Django |
 | SMS | Fast2SMS (optional) |
 
@@ -71,7 +75,7 @@ static/            css and js
 All settings are in the `.env` file. Never upload this file to GitHub.
 
 ### Use MySQL instead of SQLite
-Create a database named `queueless` in MySQL, then set:
+Please note that MySQL support is temporary, as we plan to switch to PostgreSQL. To use MySQL for now, create a database named `queueless` in MySQL, then set:
 ```
 DB_ENGINE=mysql
 DB_NAME=queueless
