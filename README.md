@@ -72,7 +72,7 @@ static/            css and js
 
 ## Settings (.env file)
 
-All settings are in the `.env` file. Never upload this file to GitHub.
+All settings are kept in a file named `.env`. It holds private details such as passwords, so it is never uploaded to GitHub. Please use `.env.example` as a template and fill in your own values.
 
 ### Use MySQL instead of SQLite
 Please note that MySQL support is temporary, as we plan to switch to PostgreSQL. To use MySQL for now, create a database named `queueless` in MySQL, then set:
