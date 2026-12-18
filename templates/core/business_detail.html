@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}{{ business.name }} - QueueLess{% endblock %}
+
+{% block content %}
+
+<div class="grid-wide-left">
+
+    <!-- Left column: business information and live queue -->
+    <div>
+        <div class="card">
+            <div class="flex-between align-top mb-2">
+                <h1 class="mb-0">{{ business.name }}</h1>
+                {% if business.is_hidden %}
+                    <span class="badge badge-secondary badge-big">No longer listed</span>
+                {% elif business.is_open and not business.is_paused %}
+                    <span class="badge badge-success badge-big">Open</span>
+                {% elif business.is_paused %}
+                    <span class="badge badge-warning badge-big">Paused</span>
+                {% else %}
+                    <span class="badge badge-secondary badge-big">Closed</span>
+                {% endif %}
+            </div>
+
+            {% if business.is_hidden %}
+                <div class="alert alert-info small">
+                    This business is no longer listed on QueueLess. You can still follow the
+                    token you already hold here.
+                </div>
+            {% endif %}
+
+            <p class="muted mb-3">{{ business.description|default:"No description added yet." }}</p>
+
+            <ul class="plain-list">
+                <li><i class="bi bi-geo-alt"></i> {{ business.address|default:"Address not added" }}</li>
+                <li><i class="bi bi-telephone"></i> {{ business.contact_number|default:"Contact not added" }}</li>
+                <li><i class="bi bi-clock"></i> About {{ business.average_service_time }} minutes per customer</li>
+                <li><i class="bi bi-people"></i> {{ waiting_count }} customer{{ waiting_count|pluralize }} waiting</li>
+            </ul>
+        </div>
+
+        <!-- Live queue summary -->
+        <div class="card mt-3">
+            <h2>Queue right now</h2>
+            <div class="grid-2 mt-3">
+                <div class="queue-box">
+                    <div class="small muted">Now serving</div>
+                    <div class="queue-number">
+                        {% if serving %}{{ serving.token_number }}{% else %}&mdash;{% endif %}
+                    </div>
+                </div>
+                <div class="queue-box">
+                    <div class="small muted">Waiting</div>
+                    <div class="queue-number">{{ waiting_count }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right column: take a token -->
+    <div>
+        <div class="card token-card text-center">
+            <h2 class="mb-3">Get your token</h2>
+
+            {% if my_token %}
+                <p class="muted">You already have an active token here.</p>
+                <div class="token-big">{{ my_token.token_number }}</div>
+                <p class="mb-3">
+                    Position {{ my_token.queue_position }} &middot;
+                    about {{ my_token.estimated_wait_minutes }} min
+                </p>
+                <a href="{% url 'customer_dashboard' %}" class="btn btn-main full">
+                    Track my token
+                </a>
+
+            {% elif business.can_issue_tokens %}
+                {% if user.is_authenticated %}
+                    <p class="muted">
+                        Estimated wait: about {{ estimated_wait }} minutes ({{ waiting_count }} waiting)
+                    </p>
+                    <form method="post" action="{% url 'take_token' business.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-success btn-big full">
+                            <i class="bi bi-ticket-perforated"></i> Get token
+                        </button>
+                    </form>
+                {% else %}
+                    <p class="muted">Log in to take a token.</p>
+                    <a href="{% url 'login' %}" class="btn btn-main full mb-2">Log in</a>
+                    <a href="{% url 'register_customer' %}" class="btn btn-outline full">Create an account</a>
+                {% endif %}
+
+            {% else %}
+                <div class="alert alert-warning mb-0">
+                    This business is not accepting new tokens right now.
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+{% endblock %}

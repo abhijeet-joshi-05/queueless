@@ -1,0 +1,910 @@
+/* ==================================================================
+   QueueLess styles
+   This is our OWN stylesheet. No Bootstrap, no framework.
+   Every page of the site uses only the classes written in this file.
+
+   How the file is arranged:
+     1. Colours
+     2. Page basics (reset, font, headings, links)
+     3. Layout (container, grids, flex rows)
+     4. Small helpers (spacing, text)
+     5. Navbar
+     6. Buttons
+     7. Cards, badges, alerts
+     8. Forms
+     9. Tables, lists, progress bar
+    10. QueueLess parts (hero, token number, stats, queue boxes)
+    11. Footer
+    12. Phone screens
+   ================================================================== */
+
+
+/* ------------------------------------------------------------------
+   1. Colours
+   Every colour on the site comes from these variables.
+   Change one line here and the whole site changes.
+   ------------------------------------------------------------------ */
+:root {
+    --ql-darkest: #051F20; /* darkest green: navbar, footer, main text */
+    --ql-dark: #0B2B26;    /* dark green: hero gradient start, button hover */
+    --ql-deep: #163832;    /* deep green: success buttons, link hover */
+    --ql-main: #235347;    /* main green: main buttons, numbers, borders */
+    --ql-soft: #8EB69B;    /* soft green: outlines, focus ring, accents */
+    --ql-light: #DAF1DE;   /* light green: text on dark areas, light boxes */
+
+    --ql-page: #f3faf5;    /* page background (very light green) */
+    --ql-border: #d7e5da;  /* thin borders around cards and inputs */
+    --ql-muted: #5b6b66;   /* grey-green text for less important info */
+
+    --ql-yellow: #ffc107;  /* warning / paused */
+    --ql-red: #dc3545;     /* danger / absent / errors */
+    --ql-grey: #6c757d;    /* closed / cancelled */
+}
+
+
+/* ------------------------------------------------------------------
+   2. Page basics
+   ------------------------------------------------------------------ */
+
+/* Width and height include the padding and border (easier sizes) */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: var(--ql-page);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--ql-darkest);
+}
+
+/* Headings: same font, bold, small gap below */
+h1, h2, h3 {
+    margin: 0 0 8px 0;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+h1 { font-size: 1.75rem; }   /* page titles */
+h2 { font-size: 1.25rem; }   /* card titles */
+h3 { font-size: 1.1rem; }    /* small titles */
+
+p {
+    margin: 0 0 16px 0;
+}
+
+/* Links are green, darker green on hover */
+a {
+    color: var(--ql-main);
+}
+
+a:hover {
+    color: var(--ql-deep);
+}
+
+hr {
+    border: none;
+    border-top: 1px solid var(--ql-border);
+    margin: 20px 0;
+}
+
+code {
+    color: #c7254e;
+    font-size: 0.9em;
+}
+
+
+/* ------------------------------------------------------------------
+   3. Layout
+   ------------------------------------------------------------------ */
+
+/* Centres the page content and stops it getting too wide */
+.container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+/* Main page area under the navbar */
+.page {
+    margin-top: 24px;
+    margin-bottom: 24px;
+}
+
+/* Grids: put boxes side by side in equal columns */
+.grid-2,
+.grid-3,
+.grid-4 {
+    display: grid;
+    gap: 16px;
+}
+
+.grid-2 { grid-template-columns: 1fr 1fr; }
+.grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+.grid-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+
+/* Two columns, the left one wider (used on detail and dashboard pages) */
+.grid-wide-left {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: 24px;
+}
+
+.grid-wide-right {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: 24px;
+}
+
+/* Narrow centred box for forms (log in, sign up, contact us) */
+.narrow {
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+.medium {
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+/* Flex rows: put things in one line */
+.flex {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Flex row with one thing on the left and one on the right */
+.flex-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.flex-wrap {
+    flex-wrap: wrap;
+}
+
+.flex-center {
+    justify-content: center;
+}
+
+/* Line things up at the top instead of the middle */
+.align-top {
+    align-items: flex-start;
+}
+
+
+/* ------------------------------------------------------------------
+   4. Small helpers
+   ------------------------------------------------------------------ */
+
+/* Space above */
+.mt-1 { margin-top: 4px; }
+.mt-2 { margin-top: 8px; }
+.mt-3 { margin-top: 16px; }
+.mt-4 { margin-top: 24px; }
+
+/* Space below */
+.mb-0 { margin-bottom: 0; }
+.mb-1 { margin-bottom: 4px; }
+.mb-2 { margin-bottom: 8px; }
+.mb-3 { margin-bottom: 16px; }
+.mb-4 { margin-bottom: 24px; }
+
+/* Text helpers */
+.muted { color: var(--ql-muted); }
+.small { font-size: 0.875rem; }
+.bold { font-weight: 700; }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+
+/* Small grey uppercase heading, like "QUEUE CONTROLS" */
+.section-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--ql-muted);
+}
+
+/* Takes the full width of its box */
+.full {
+    width: 100%;
+}
+
+/* Lets a small form sit in a line next to another one */
+.inline {
+    display: inline-block;
+}
+
+
+/* ------------------------------------------------------------------
+   5. Navbar
+   ------------------------------------------------------------------ */
+
+.navbar {
+    background-color: var(--ql-darkest);
+    padding: 12px 0;
+}
+
+/* Brand on the left, menu on the right */
+.nav-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* "QueueLess" logo text */
+.brand {
+    color: #ffffff;
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.brand:hover {
+    color: var(--ql-light);
+}
+
+/* The menu holds two groups of links: left and right */
+.nav-menu {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-grow: 1;
+    margin-left: 24px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.nav-links a {
+    color: rgba(218, 241, 222, 0.8);
+    text-decoration: none;
+}
+
+.nav-links a:hover {
+    color: var(--ql-light);
+}
+
+/* Buttons inside the navbar keep their own text colour */
+.nav-links .btn-main,
+.nav-links .btn-white-outline {
+    color: #ffffff;
+}
+
+.nav-links .btn-white-outline:hover {
+    color: var(--ql-darkest);
+}
+
+/* "Hi, name" text */
+.nav-text {
+    color: rgba(218, 241, 222, 0.8);
+}
+
+/* The menu button with three lines. Only shown on phones. */
+.nav-toggle {
+    display: none;
+    background: transparent;
+    border: 1px solid rgba(218, 241, 222, 0.4);
+    border-radius: 8px;
+    color: var(--ql-light);
+    font-size: 1.4rem;
+    padding: 2px 10px;
+    cursor: pointer;
+}
+
+
+/* ------------------------------------------------------------------
+   6. Buttons
+   ------------------------------------------------------------------ */
+
+/* Every button starts with .btn, then adds a colour class */
+.btn {
+    display: inline-block;
+    padding: 8px 16px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 1rem;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    background: transparent;
+}
+
+/* A button that cannot be clicked right now */
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Sizes */
+.btn-small {
+    padding: 4px 10px;
+    font-size: 0.875rem;
+}
+
+.btn-big {
+    padding: 12px 20px;
+    font-size: 1.15rem;
+}
+
+/* Main green button */
+.btn-main {
+    background-color: var(--ql-main);
+    border-color: var(--ql-main);
+    color: #ffffff;
+}
+
+.btn-main:hover {
+    background-color: var(--ql-deep);
+    color: #ffffff;
+}
+
+/* Green outline button, fills green on hover */
+.btn-outline {
+    border-color: var(--ql-main);
+    color: var(--ql-main);
+}
+
+.btn-outline:hover {
+    background-color: var(--ql-main);
+    color: #ffffff;
+}
+
+/* Grey outline button, for less important actions */
+.btn-grey {
+    border-color: #adb5bd;
+    color: #495057;
+}
+
+.btn-grey:hover {
+    background-color: #e9ecef;
+    color: #212529;
+}
+
+/* Deep green button (open queue, complete, get token) */
+.btn-success {
+    background-color: var(--ql-deep);
+    border-color: var(--ql-deep);
+    color: #ffffff;
+}
+
+.btn-success:hover {
+    background-color: var(--ql-dark);
+    color: #ffffff;
+}
+
+/* Yellow button (pause) */
+.btn-warning {
+    background-color: var(--ql-yellow);
+    border-color: var(--ql-yellow);
+    color: #212529;
+}
+
+.btn-warning:hover {
+    background-color: #e0a800;
+}
+
+/* Red outline button (close, absent, hide, cancel) */
+.btn-danger {
+    border-color: var(--ql-red);
+    color: var(--ql-red);
+}
+
+.btn-danger:hover {
+    background-color: var(--ql-red);
+    color: #ffffff;
+}
+
+/* White buttons, for the dark green hero */
+.btn-white {
+    background-color: #ffffff;
+    border-color: #ffffff;
+    color: var(--ql-darkest);
+}
+
+.btn-white:hover {
+    background-color: var(--ql-light);
+    color: var(--ql-darkest);
+}
+
+.btn-white-outline {
+    border-color: #ffffff;
+    color: #ffffff;
+}
+
+.btn-white-outline:hover {
+    background-color: #ffffff;
+    color: var(--ql-darkest);
+}
+
+
+/* ------------------------------------------------------------------
+   7. Cards, badges, alerts
+   ------------------------------------------------------------------ */
+
+/* A white box with a thin border and rounded corners */
+.card {
+    background-color: #ffffff;
+    border: 1px solid var(--ql-border);
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 1px 3px rgba(5, 31, 32, 0.06);
+}
+
+/* Card with more space inside (forms) */
+.card-big {
+    padding: 32px;
+}
+
+/* Business cards lift a little when the mouse is over them */
+.business-card {
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.business-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(5, 31, 32, 0.10);
+}
+
+/* Token card: green line on the left side */
+.token-card {
+    border-left: 5px solid var(--ql-main);
+}
+
+/* Badge: a small coloured label like "Open" or "Waiting" */
+.badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #ffffff;
+    white-space: nowrap;
+}
+
+.badge-big {
+    font-size: 1rem;
+}
+
+/* Badge colours. The token colours come from status_badge_class()
+   in core/models.py, so the names must match: warning, primary,
+   success, secondary, dark, danger. */
+.badge-success   { background-color: var(--ql-main); }
+.badge-primary   { background-color: var(--ql-deep); }
+.badge-warning   { background-color: var(--ql-yellow); color: #212529; }
+.badge-danger    { background-color: var(--ql-red); }
+.badge-secondary { background-color: var(--ql-grey); }
+.badge-dark      { background-color: #212529; }
+.badge-light     { background-color: #e9ecef; color: #212529; }
+
+/* Alert: a coloured message box */
+.alert {
+    position: relative;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+}
+
+/* Alert colours. Django's message types are info, success,
+   warning and error, so those names are all here. */
+.alert-info      { background-color: var(--ql-light); border-color: var(--ql-soft); }
+.alert-success   { background-color: #d1e7dd; border-color: #a3cfbb; color: #0a3622; }
+.alert-warning   { background-color: #fff3cd; border-color: #ffc107; color: #664d03; }
+.alert-error,
+.alert-danger    { background-color: #f8d7da; border-color: #f1aeb5; color: #58151c; }
+.alert-secondary { background-color: #e9ecef; border-color: #dee2e6; color: #41464b; }
+
+/* Links inside an alert are bold so they stand out */
+.alert a {
+    color: inherit;
+    font-weight: 700;
+}
+
+/* The X button that closes a flash message (see static/js/site.js) */
+.alert-close {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    background: transparent;
+    border: none;
+    font-size: 1.3rem;
+    line-height: 1;
+    color: inherit;
+    cursor: pointer;
+}
+
+
+/* ------------------------------------------------------------------
+   8. Forms
+   Django draws plain <input>, <select> and <textarea> tags,
+   so we style those tags directly.
+   ------------------------------------------------------------------ */
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="search"],
+input[type="tel"],
+select,
+textarea {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid var(--ql-border);
+    border-radius: 8px;
+    background-color: #ffffff;
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--ql-darkest);
+}
+
+/* Soft green ring when you click into a box */
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--ql-soft);
+    box-shadow: 0 0 0 3px rgba(35, 83, 71, 0.25);
+}
+
+/* One label + input pair */
+.field {
+    margin-bottom: 16px;
+}
+
+/* A password box with a small "eye" button on its right side.
+   The box and the button sit inside this wrapper. */
+.password-wrap {
+    position: relative;
+}
+
+/* Leave room on the right so the typed text never hides under the eye */
+.password-wrap input {
+    padding-right: 44px;
+}
+
+/* The eye button: a small square with no background */
+.password-eye {
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    transform: translateY(-50%);
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--ql-muted);
+    font-size: 1.05rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.password-eye:hover {
+    background-color: var(--ql-light);
+    color: var(--ql-main);
+}
+
+/* Red text under a field when something is wrong */
+.error-text {
+    color: var(--ql-red);
+    font-size: 0.875rem;
+}
+
+/* Django puts errors in a <ul>; remove the bullets */
+.error-text ul,
+.alert ul {
+    margin: 0;
+    padding-left: 0;
+    list-style: none;
+}
+
+/* Small grey hint under a field */
+.hint {
+    color: var(--ql-muted);
+    font-size: 0.875rem;
+    margin-top: 4px;
+}
+
+/* Search box with its button in one line */
+.search-form {
+    display: flex;
+    gap: 8px;
+}
+
+.search-form input {
+    width: 200px;
+    padding: 4px 10px;
+    font-size: 0.875rem;
+}
+
+
+/* ------------------------------------------------------------------
+   9. Tables, lists, progress bar
+   ------------------------------------------------------------------ */
+
+/* Lets a wide table scroll sideways on a phone */
+.table-wrap {
+    overflow-x: auto;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+}
+
+.table th,
+.table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--ql-border);
+    text-align: left;
+    vertical-align: middle;
+}
+
+.table th {
+    background-color: #eef6f0;
+    font-size: 0.875rem;
+    color: var(--ql-muted);
+}
+
+/* Light green row under the mouse */
+.table tbody tr:hover {
+    background-color: #f6fbf7;
+}
+
+/* Keep text-center / text-right working inside tables */
+.table .text-center { text-align: center; }
+.table .text-right { text-align: right; }
+
+/* A list with no bullets (business info, devices) */
+.plain-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.plain-list li {
+    margin-bottom: 8px;
+}
+
+/* List with a thin line between items */
+.line-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--ql-border);
+}
+
+/* Progress bar: grey track with a green bar inside */
+.progress {
+    height: 8px;
+    background-color: #e9ecef;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background-color: var(--ql-main);
+}
+
+
+/* ------------------------------------------------------------------
+   10. QueueLess parts
+   ------------------------------------------------------------------ */
+
+/* Hero block on the home page: dark green gradient */
+.hero {
+    background: linear-gradient(135deg, var(--ql-dark) 0%, var(--ql-main) 100%);
+    color: #ffffff;
+    padding: 48px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    align-items: center;
+    gap: 24px;
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+}
+
+.hero .lead {
+    color: var(--ql-light);
+    font-size: 1.2rem;
+    margin-bottom: 24px;
+}
+
+/* Small token preview inside the hero */
+.token-preview {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 16px;
+    padding: 24px;
+    display: inline-block;
+    min-width: 200px;
+}
+
+.token-preview .label {
+    font-size: 0.875rem;
+    text-transform: uppercase;
+}
+
+/* Big token number like T015 */
+.token-big {
+    font-size: 3rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    line-height: 1.1;
+    color: var(--ql-main);
+}
+
+.token-preview .token-big {
+    color: #ffffff;
+}
+
+/* Grey dash when nobody is being served */
+.token-big.muted {
+    color: var(--ql-muted);
+}
+
+/* Medium number (position, ahead, wait) */
+.number-medium {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+/* Big number in a statistic card */
+.stat-number {
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--ql-main);
+}
+
+/* Light green box with a number (now serving, waiting) */
+.queue-box {
+    background: #eaf4ec;
+    border-radius: 12px;
+    padding: 16px 8px;
+    text-align: center;
+}
+
+.queue-number {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--ql-darkest);
+}
+
+/* One message in the Site Control inbox */
+.message-box {
+    border: 1px solid var(--ql-border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+/* Messages already read get a grey background */
+.message-read {
+    background-color: #f1f3f2;
+}
+
+
+/* ------------------------------------------------------------------
+   11. Footer
+   ------------------------------------------------------------------ */
+
+.site-footer {
+    background-color: var(--ql-darkest);
+    color: rgba(218, 241, 222, 0.75);
+    padding: 24px 0;
+    margin-top: 48px;
+    text-align: center;
+    font-size: 0.875rem;
+}
+
+/* Contact us button: light outline on the dark footer */
+.site-footer .btn {
+    border-color: var(--ql-soft);
+    color: var(--ql-light);
+}
+
+.site-footer .btn:hover {
+    background-color: var(--ql-light);
+    color: var(--ql-darkest);
+}
+
+
+/* ------------------------------------------------------------------
+   12. Phone screens (up to 768px wide)
+   Columns stack on top of each other and the menu folds up.
+   ------------------------------------------------------------------ */
+@media (max-width: 768px) {
+
+    /* Grids become one column (stat grid keeps two) */
+    .grid-2,
+    .grid-3,
+    .grid-wide-left,
+    .grid-wide-right {
+        grid-template-columns: 1fr;
+    }
+
+    .grid-4 {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    /* Hero: one column, smaller padding, no token preview */
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 32px 20px;
+    }
+
+    .hero h1 {
+        font-size: 1.9rem;
+    }
+
+    .hide-phone {
+        display: none;
+    }
+
+    .token-big {
+        font-size: 2.4rem;
+    }
+
+    .card-big {
+        padding: 20px;
+    }
+
+    /* Header rows can wrap onto two lines */
+    .flex-between {
+        flex-wrap: wrap;
+    }
+
+    .search-form input {
+        width: 140px;
+    }
+
+    /* Navbar: show the menu button, hide the menu until it is opened */
+    .nav-toggle {
+        display: block;
+    }
+
+    .nav-menu {
+        display: none;
+        width: 100%;
+        margin-left: 0;
+        margin-top: 12px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    /* site.js adds the class "open" when the menu button is clicked */
+    .nav-menu.open {
+        display: flex;
+    }
+
+    .nav-links {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+}

@@ -1,0 +1,82 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}QueueLess{% endblock %}</title>
+
+    <!-- Icons only (bell, pencil, people). This is an icon font, not a layout framework. -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Our own styles. Raise ?v= by one after changing style.css so browsers load the new file. -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=6">
+</head>
+<body>
+
+<!-- Top navigation bar -->
+<nav class="navbar">
+    <div class="container nav-inner">
+        <a class="brand" href="{% url 'home' %}">
+            <i class="bi bi-people-fill"></i> QueueLess
+        </a>
+
+        <!-- Menu button, only visible on phones (see static/js/site.js) -->
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open menu">
+            <i class="bi bi-list"></i>
+        </button>
+
+        <div class="nav-menu" id="nav-menu">
+            <!-- Links on the left -->
+            <div class="nav-links">
+                <a href="{% url 'business_list' %}">Businesses</a>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'customer_dashboard' %}">My tokens</a>
+                    <a href="{% url 'business_dashboard' %}">My business</a>
+                    {% if user.is_superuser %}
+                        <a href="{% url 'site_control' %}"><i class="bi bi-shield-lock"></i> Site Control</a>
+                    {% endif %}
+                {% endif %}
+            </div>
+
+            <!-- Links on the right -->
+            <div class="nav-links">
+                {% if user.is_authenticated %}
+                    <span class="nav-text">Hi, {{ user.first_name|default:user.username }}</span>
+                    <a class="btn btn-white-outline btn-small" href="{% url 'logout' %}">Log out</a>
+                {% else %}
+                    <a href="{% url 'login' %}">Log in</a>
+                    <a class="btn btn-main btn-small" href="{% url 'register_customer' %}">Sign up</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Flash messages (the X button is handled in static/js/site.js) -->
+<div class="container mt-3">
+    {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}" role="alert">
+            {{ message }}
+            <button type="button" class="alert-close" aria-label="Close">&times;</button>
+        </div>
+    {% endfor %}
+</div>
+
+<!-- Page content -->
+<main class="container page">
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <p class="mb-2">QueueLess &mdash; virtual tokens for small businesses.</p>
+        <a href="{% url 'feedback' %}" class="btn btn-small">
+            <i class="bi bi-chat-dots"></i> Contact us
+        </a>
+    </div>
+</footer>
+
+<script src="{% static 'js/site.js' %}?v=6"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

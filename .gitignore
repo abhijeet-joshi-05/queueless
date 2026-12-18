@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.sqlite3
+db.sqlite3
+.venv/
+venv/
+env/
+
+# Environment secrets
+.env
+
+# Static files collected by collectstatic
+staticfiles/
+
+# Uploaded media
+media/
+
+# Planning notes (kept on this computer only)
+plan/
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

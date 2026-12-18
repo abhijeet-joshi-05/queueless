@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}QueueLess - Skip the waiting line{% endblock %}
+
+{% block content %}
+
+<!-- Hero section: text on the left, token preview on the right -->
+<div class="hero">
+    <div>
+        <h1>Skip the waiting line</h1>
+        <p class="lead">
+            Take a digital token from your phone, watch your place in the queue live,
+            and get a notification before your turn. No more standing in line.
+        </p>
+        <div class="flex flex-wrap">
+            <a href="{% url 'business_list' %}" class="btn btn-white btn-big">
+                <i class="bi bi-shop"></i> Find a business
+            </a>
+            <a href="{% url 'register_business' %}" class="btn btn-white-outline btn-big">
+                <i class="bi bi-briefcase"></i> Register your business
+            </a>
+        </div>
+    </div>
+    <div class="text-center hide-phone">
+        {% if my_token %}
+        <!-- The logged-in user's real active token -->
+        <div class="token-preview">
+            <div class="label">{{ my_token.business.name }}</div>
+            <div class="token-big">{{ my_token.token_number }}</div>
+            <div class="small">
+                {{ my_token.customers_ahead }} people ahead &middot; about {{ my_token.estimated_wait_minutes }} min
+            </div>
+        </div>
+        {% elif user.is_authenticated %}
+        <!-- Logged in, but not standing in any queue right now -->
+        <div class="token-preview">
+            <div class="label">Your token</div>
+            <div class="token-big">--</div>
+            <div class="small mb-3">You are not in a queue right now</div>
+            <a href="{% url 'business_list' %}" class="btn btn-white btn-small">
+                <i class="bi bi-shop"></i> Find a business
+            </a>
+        </div>
+        {% else %}
+        <!-- Visitor who is not logged in: show what a token looks like -->
+        <div class="token-preview">
+            <div class="label">Sample token</div>
+            <div class="token-big">T015</div>
+            <div class="small">2 people ahead &middot; about 20 min</div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Quick numbers -->
+<div class="grid-3 mb-4">
+    <div class="card">
+        <div class="stat-number">{{ total_businesses }}</div>
+        <div class="muted">Businesses on QueueLess</div>
+    </div>
+    <div class="card">
+        <div class="stat-number">{{ open_businesses }}</div>
+        <div class="muted">Open right now</div>
+    </div>
+    <div class="card">
+        <div class="stat-number">0 min</div>
+        <div class="muted">Standing in line</div>
+    </div>
+</div>
+
+<!-- Business list -->
+<div class="flex-between mb-3">
+    <h2 class="mb-0">Businesses near you</h2>
+    <form class="search-form" method="get" action="{% url 'home' %}">
+        <input type="search" name="q" placeholder="Search by name" value="{{ search }}">
+        <button class="btn btn-outline btn-small" type="submit">Search</button>
+    </form>
+</div>
+
+{% if businesses %}
+    <div class="grid-3">
+        {% for business in businesses %}
+            <div class="card business-card">
+                <div class="flex-between align-top">
+                    <h3 class="mb-1">{{ business.name }}</h3>
+                    {% if business.is_open and not business.is_paused %}
+                        <span class="badge badge-success">Open</span>
+                    {% elif business.is_paused %}
+                        <span class="badge badge-warning">Paused</span>
+                    {% else %}
+                        <span class="badge badge-secondary">Closed</span>
+                    {% endif %}
+                </div>
+                <p class="muted small mb-2">
+                    <i class="bi bi-geo-alt"></i> {{ business.address|default:"Address not added" }}
+                </p>
+                <p class="small mb-3">
+                    <i class="bi bi-clock"></i> {{ business.average_service_time }} min per customer
+                    &middot; {{ business.waiting_count }} waiting
+                </p>
+                <a href="{% url 'business_detail' business.id %}" class="btn btn-main btn-small full">
+                    View queue
+                </a>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-info">
+        No businesses found. {% if search %}Try another search.{% else %}Be the first to register one!{% endif %}
+    </div>
+{% endif %}
+
+{% endblock %}

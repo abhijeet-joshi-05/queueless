@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Log in - QueueLess{% endblock %}
+
+{% block content %}
+
+<div class="narrow">
+    <div class="card card-big">
+        <h1 class="mb-3">Log in</h1>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="field">
+                <label for="id_username">Username</label>
+                <input type="text" name="username" id="id_username"
+                       value="{{ form.username.value|default:'' }}" required>
+            </div>
+
+            <div class="field">
+                <label for="id_password">Password</label>
+                <div class="password-wrap">
+                    <input type="password" name="password" id="id_password" required>
+                    <button type="button" class="password-eye" data-target="id_password"
+                            title="Show password" aria-label="Show password">&#128065;</button>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-main full">Log in</button>
+        </form>
+
+        <hr>
+
+        <p class="small muted mb-1">
+            New here? <a href="{% url 'register_customer' %}">Create a customer account</a>
+        </p>
+        <p class="small muted mb-0">
+            Own a business? <a href="{% url 'register_business' %}">Register your business</a>
+        </p>
+    </div>
+</div>
+
+{% endblock %}

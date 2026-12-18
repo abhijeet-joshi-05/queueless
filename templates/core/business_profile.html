@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Business profile - QueueLess{% endblock %}
+
+{% block content %}
+
+<div class="medium">
+    <div class="card card-big">
+        <h1 class="mb-1">Business profile</h1>
+        <p class="muted small mb-4">
+            Customers see these details when they look at your queue.
+        </p>
+
+        <form method="post" novalidate>
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            <div class="field">
+                <label for="id_name">Business name</label>
+                {{ form.name }}
+                {% if form.name.errors %}<div class="error-text">{{ form.name.errors }}</div>{% endif %}
+            </div>
+
+            <div class="field">
+                <label for="id_description">Description</label>
+                {{ form.description }}
+                {% if form.description.errors %}<div class="error-text">{{ form.description.errors }}</div>{% endif %}
+            </div>
+
+            <div class="field">
+                <label for="id_address">Address</label>
+                {{ form.address }}
+                {% if form.address.errors %}<div class="error-text">{{ form.address.errors }}</div>{% endif %}
+            </div>
+
+            <!-- Two fields side by side -->
+            <div class="grid-2">
+                <div class="field">
+                    <label for="id_contact_number">Contact number</label>
+                    {{ form.contact_number }}
+                    {% if form.contact_number.errors %}<div class="error-text">{{ form.contact_number.errors }}</div>{% endif %}
+                </div>
+                <div class="field">
+                    <label for="id_average_service_time">Average service time (minutes)</label>
+                    {{ form.average_service_time }}
+                    {% if form.average_service_time.errors %}<div class="error-text">{{ form.average_service_time.errors }}</div>{% endif %}
+                    <div class="hint">Used to estimate waiting times.</div>
+                </div>
+            </div>
+
+            <div class="flex">
+                <button type="submit" class="btn btn-main">Save changes</button>
+                <a href="{% url 'business_dashboard' %}" class="btn btn-grey">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

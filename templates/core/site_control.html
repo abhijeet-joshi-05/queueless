@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block title %}Site Control - QueueLess{% endblock %}
+
+{% block content %}
+
+<div class="flex-between mb-4">
+    <div>
+        <h1 class="mb-1">Site Control</h1>
+        <p class="muted small mb-0">
+            Only the site owner can see this page. Hiding a business never deletes it.
+        </p>
+    </div>
+    <a href="{% url 'home' %}" class="btn btn-grey btn-small">Back to site</a>
+</div>
+
+<!-- Quick numbers -->
+<div class="grid-3 mb-4">
+    <div class="card">
+        <div class="stat-number">{{ businesses|length }}</div>
+        <div class="muted">Businesses in total</div>
+    </div>
+    <div class="card">
+        <div class="stat-number">{{ hidden_count }}</div>
+        <div class="muted">Hidden from the site</div>
+    </div>
+    <div class="card">
+        <div class="stat-number">{{ unread_count }}</div>
+        <div class="muted">Unread messages</div>
+    </div>
+</div>
+
+<!-- Every business -->
+<div class="card mb-4">
+    <h2 class="mb-3">Businesses</h2>
+
+    <div class="table-wrap">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Business</th>
+                    <th>Owner</th>
+                    <th>Status</th>
+                    <th class="text-center">Waiting</th>
+                    <th class="text-center">Serving</th>
+                    <th class="text-right">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for business in businesses %}
+                <tr>
+                    <td>
+                        <strong>{{ business.name }}</strong>
+                        {% if business.is_hidden %}
+                            <span class="badge badge-secondary">Hidden</span>
+                        {% endif %}
+                    </td>
+                    <td class="muted small">{{ business.owner.username }}</td>
+                    <td>
+                        <span class="badge badge-{% if business.is_hidden %}secondary{% elif business.is_open and not business.is_paused %}success{% elif business.is_paused %}warning{% else %}light{% endif %}">
+                            {{ business.queue_status_label }}
+                        </span>
+                    </td>
+                    <td class="text-center">{{ business.waiting_count }}</td>
+                    <td class="text-center">
+                        {% if business.serving_token %}{{ business.serving_token.token_number }}{% else %}&mdash;{% endif %}
+                    </td>
+                    <td class="text-right">
+                        <form method="post" action="{% url 'toggle_business_visibility' business.id %}" class="inline">
+                            {% csrf_token %}
+                            {% if business.is_hidden %}
+                                <button type="submit" class="btn btn-small btn-outline">Unhide</button>
+                            {% else %}
+                                <button type="submit" class="btn btn-small btn-danger">Hide</button>
+                            {% endif %}
+                        </form>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="text-center muted">No businesses yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <p class="muted small mt-3 mb-0">
+        A hidden business disappears from the home page and the business list, and cannot
+        give new tokens. Customers already waiting or being served keep their place and
+        still get their emails.
+    </p>
+</div>
+
+<!-- Feedback inbox -->
+<div class="card">
+    <h2 class="mb-3">Messages from users</h2>
+
+    {% for item in feedback_messages %}
+    <div class="message-box {% if item.is_read %}message-read{% endif %}">
+        <div class="flex-between align-top">
+            <div>
+                <strong>{{ item.name }}</strong>
+                <a href="mailto:{{ item.email }}" class="small">{{ item.email }}</a>
+                {% if not item.is_read %}
+                    <span class="badge badge-success">New</span>
+                {% endif %}
+            </div>
+            <span class="muted small">{{ item.created_at|date:"d M Y, H:i" }}</span>
+        </div>
+        <p class="mb-2 mt-2">{{ item.message|linebreaksbr }}</p>
+        {% if not item.is_read %}
+        <form method="post" action="{% url 'mark_feedback_read' item.id %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-small btn-grey">Mark as read</button>
+        </form>
+        {% endif %}
+    </div>
+    {% empty %}
+    <p class="muted mb-0">No messages yet.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

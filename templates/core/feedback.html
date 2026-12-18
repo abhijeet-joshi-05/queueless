@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Contact us - QueueLess{% endblock %}
+
+{% block content %}
+
+<div class="narrow">
+    <div class="card card-big">
+        <h1 class="mb-1">Contact us</h1>
+        <p class="muted small mb-4">
+            A question, a problem, or an idea to make QueueLess better? Write to us here
+            and we will get back to you.
+        </p>
+
+        <form method="post" novalidate>
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            <div class="field">
+                <label for="id_name">Your name</label>
+                {{ form.name }}
+                {% if form.name.errors %}<div class="error-text">{{ form.name.errors }}</div>{% endif %}
+            </div>
+
+            <div class="field">
+                <label for="id_email">Your email</label>
+                {{ form.email }}
+                {% if form.email.errors %}<div class="error-text">{{ form.email.errors }}</div>{% endif %}
+            </div>
+
+            <div class="field">
+                <label for="id_message">Message</label>
+                {{ form.message }}
+                {% if form.message.errors %}<div class="error-text">{{ form.message.errors }}</div>{% endif %}
+            </div>
+
+            <button type="submit" class="btn btn-main full">
+                <i class="bi bi-send"></i> Send message
+            </button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}
