@@ -104,11 +104,24 @@ WSGI_APPLICATION = 'queueless.wsgi.application'
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
 # DB_ENGINE=sqlite (default) keeps things simple for a first run.
+# DB_ENGINE=postgresql switches to PostgreSQL using the DB_* values from .env.
 # DB_ENGINE=mysql switches to MySQL using the DB_* values from .env.
 
 DB_ENGINE = env("DB_ENGINE", "sqlite").strip().lower()
 
-if DB_ENGINE == "mysql":
+if DB_ENGINE in ("postgresql", "postgres", "pgsql"):
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.postgresql",
+            "NAME": env("DB_NAME", "queueless"),
+            "USER": env("DB_USER", "queueless"),
+            "PASSWORD": env("DB_PASSWORD", ""),
+            "HOST": env("DB_HOST", "127.0.0.1"),
+            "PORT": env("DB_PORT", "5432"),
+            "CONN_MAX_AGE": int(env("DB_CONN_MAX_AGE", "60")),
+        }
+    }
+elif DB_ENGINE == "mysql":
     import pymysql
 
     # PyMySQL pretends to be the mysqlclient package that Django expects

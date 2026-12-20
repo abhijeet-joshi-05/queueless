@@ -5,7 +5,7 @@ Customers take a digital token from their phone and see their position and waiti
 
 > **Project status: ongoing.** This project is still under development and some changes are still being made. Some features, files and instructions may change over time. Thank you for your patience, and your feedback is always welcome.
 >
-> **Planned change:** The project currently uses **SQLite** (default) or **MySQL** as its database. We plan to move to **PostgreSQL** in a future update.
+> **Database:** QueueLess now runs on **PostgreSQL** by default. SQLite is still supported for a quick first run, and MySQL support is temporary.
 
 ## Features
 - Customer and business owner accounts
@@ -21,7 +21,7 @@ Customers take a digital token from their phone and see their position and waiti
 | --- | --- |
 | Backend | Python, Django |
 | Frontend | Django HTML templates, our own CSS, plain JavaScript |
-| Database | SQLite (default) or MySQL (planned move to PostgreSQL) |
+| Database | PostgreSQL (default), SQLite or MySQL |
 | Email | SMTP through Django |
 | SMS | Fast2SMS (optional) |
 
@@ -48,23 +48,29 @@ static/            css and js
    ```
    pip install -r requirements.txt
    ```
-4. Copy the settings file:
+4. Install PostgreSQL 14 or newer (the Windows installer from postgresql.org is fine), then create a database and a user for QueueLess:
+   ```
+   psql -U postgres -c "CREATE ROLE queueless LOGIN PASSWORD 'your-password' CREATEDB;"
+   psql -U postgres -c "CREATE DATABASE queueless OWNER queueless ENCODING 'UTF8' TEMPLATE template0;"
+   ```
+   The role needs `CREATEDB` so the tests can build their own test database.
+5. Copy the settings file and fill in the database values:
    ```
    copy .env.example .env
    ```
-5. Create the database tables:
+6. Create the database tables:
    ```
    python manage.py migrate
    ```
-6. (Optional) Add demo businesses and customers:
+7. (Optional) Add demo businesses and customers:
    ```
    python manage.py seed_demo
    ```
-7. (Optional) Create an admin account (it can open the site control page and `/admin/`):
+8. (Optional) Create an admin account (it can open the site control page and `/admin/`):
    ```
    python manage.py createsuperuser
    ```
-8. Start the website:
+9. Start the website:
    ```
    python manage.py runserver
    ```
@@ -74,8 +80,22 @@ static/            css and js
 
 All settings are kept in a file named `.env`. It holds private details such as passwords, so it is never uploaded to GitHub. Please use `.env.example` as a template and fill in your own values.
 
-### Use MySQL instead of SQLite
-Please note that MySQL support is temporary, as we plan to switch to PostgreSQL. To use MySQL for now, create a database named `queueless` in MySQL, then set:
+### Use PostgreSQL (default)
+```
+DB_ENGINE=postgresql
+DB_NAME=queueless
+DB_USER=queueless
+DB_PASSWORD=your-postgresql-password
+DB_HOST=127.0.0.1
+DB_PORT=5432
+```
+The driver is `psycopg` (version 3), already listed in `requirements.txt`.
+
+### Use SQLite instead
+Leave `DB_ENGINE=sqlite` and the project uses the `db.sqlite3` file in the project folder. Nothing else to install.
+
+### Use MySQL instead (temporary)
+Please note that MySQL support is temporary, as PostgreSQL is now the main database. To use MySQL for now, create a database named `queueless` in MySQL, then set:
 ```
 DB_ENGINE=mysql
 DB_NAME=queueless

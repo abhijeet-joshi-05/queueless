@@ -9,6 +9,14 @@ env/
 
 # Environment secrets
 .env
+.env.*
+!.env.example
+
+# Private database backups and password files
+*.bak
+*.pw
+backups/
+pgdata/
 
 # Static files collected by collectstatic
 staticfiles/
