@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 
 from dotenv import load_dotenv
+from django.core.exceptions import ImproperlyConfigured
 
 # BASE_DIR is the folder that holds manage.py
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -105,11 +106,15 @@ WSGI_APPLICATION = 'queueless.wsgi.application'
 
 # DB_ENGINE=sqlite (default) keeps things simple for a first run.
 # DB_ENGINE=postgresql switches to PostgreSQL using the DB_* values from .env.
-# DB_ENGINE=mysql switches to MySQL using the DB_* values from .env.
+# Any other value is a mistake, so the project stops with a clear message
+# instead of quietly falling back to SQLite.
 
 DB_ENGINE = env("DB_ENGINE", "sqlite").strip().lower()
 
-if DB_ENGINE in ("postgresql", "postgres", "pgsql"):
+POSTGRES_ENGINES = ("postgresql", "postgres", "pgsql")
+SQLITE_ENGINES = ("sqlite", "sqlite3")
+
+if DB_ENGINE in POSTGRES_ENGINES:
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.postgresql",
@@ -121,33 +126,18 @@ if DB_ENGINE in ("postgresql", "postgres", "pgsql"):
             "CONN_MAX_AGE": int(env("DB_CONN_MAX_AGE", "60")),
         }
     }
-elif DB_ENGINE == "mysql":
-    import pymysql
-
-    # PyMySQL pretends to be the mysqlclient package that Django expects
-    pymysql.install_as_MySQLdb()
-
-    DATABASES = {
-        "default": {
-            "ENGINE": "django.db.backends.mysql",
-            "NAME": env("DB_NAME", "queueless"),
-            "USER": env("DB_USER", "root"),
-            "PASSWORD": env("DB_PASSWORD", ""),
-            "HOST": env("DB_HOST", "127.0.0.1"),
-            "PORT": env("DB_PORT", "3306"),
-            "OPTIONS": {
-                "charset": "utf8mb4",
-                "init_command": "SET sql_mode='STRICT_TRANS_TABLES'",
-            },
-        }
-    }
-else:
+elif DB_ENGINE in SQLITE_ENGINES:
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.sqlite3",
             "NAME": BASE_DIR / "db.sqlite3",
         }
     }
+else:
+    raise ImproperlyConfigured(
+        "Unsupported DB_ENGINE value: %r. "
+        "Use 'postgresql' or 'sqlite' in your .env file." % DB_ENGINE
+    )
 
 
 # Password validation

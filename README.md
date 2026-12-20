@@ -5,7 +5,7 @@ Customers take a digital token from their phone and see their position and waiti
 
 > **Project status: ongoing.** This project is still under development and some changes are still being made. Some features, files and instructions may change over time. Thank you for your patience, and your feedback is always welcome.
 >
-> **Database:** QueueLess now runs on **PostgreSQL** by default. SQLite is still supported for a quick first run, and MySQL support is temporary.
+> **Database:** QueueLess runs on **PostgreSQL** by default. SQLite is still supported for a quick first run. No other database engine is supported: an unknown `DB_ENGINE` stops the project with a clear error.
 
 ## Features
 - Customer and business owner accounts
@@ -21,7 +21,7 @@ Customers take a digital token from their phone and see their position and waiti
 | --- | --- |
 | Backend | Python, Django |
 | Frontend | Django HTML templates, our own CSS, plain JavaScript |
-| Database | PostgreSQL (default), SQLite or MySQL |
+| Database | PostgreSQL (default) or SQLite |
 | Email | SMTP through Django |
 | SMS | Fast2SMS (optional) |
 
@@ -94,16 +94,8 @@ The driver is `psycopg` (version 3), already listed in `requirements.txt`.
 ### Use SQLite instead
 Leave `DB_ENGINE=sqlite` and the project uses the `db.sqlite3` file in the project folder. Nothing else to install.
 
-### Use MySQL instead (temporary)
-Please note that MySQL support is temporary, as PostgreSQL is now the main database. To use MySQL for now, create a database named `queueless` in MySQL, then set:
-```
-DB_ENGINE=mysql
-DB_NAME=queueless
-DB_USER=root
-DB_PASSWORD=your-password
-DB_HOST=127.0.0.1
-DB_PORT=3306
-```
+### Other database engines
+Only `postgresql` and `sqlite` are supported. If `DB_ENGINE` is set to anything else, the project stops at startup with an `ImproperlyConfigured` error naming the bad value, instead of quietly falling back to SQLite.
 
 ### Send real emails
 If `EMAIL_HOST` is empty, emails are printed in the terminal. For Gmail, use an App Password:

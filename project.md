@@ -44,7 +44,7 @@ seconds), email alerts at the 60-minute and 20-minute marks, optional SMS (off b
 ## 6. Tech
 - **Frontend:** HTML (Django templates), our own CSS, plain JavaScript (`static/js/site.js` for the phone menu and closing messages)
 - **Backend:** Python Django (Django ORM, built-in authentication)
-- **Database:** MySQL (SQLite for quick local testing)
+- **Database:** PostgreSQL (default), SQLite for quick local testing. No other engine is supported; an unknown `DB_ENGINE` stops the project with an error.
 - **Email:** SMTP through Django
 - **Optional SMS:** Fast2SMS API
 - **Code style:** simple `for` loops, small functions, plain-English comments — easy to explain in a presentation
@@ -70,6 +70,7 @@ plan/               build plan
 | 2026-11-29 | Bootstrap removed, replaced by our own simple CSS | User had never used Bootstrap and must explain every line |
 | 2026-11-21 | Polling every 5 seconds instead of WebSockets | Simpler, as required |
 | 2026-11-21 | SQLite by default, MySQL through `.env` | Lets the project run before MySQL is installed |
+| 2026-12-20 | MySQL support removed; PostgreSQL (default) and SQLite only | PostgreSQL is the main database, so the temporary MySQL path and PyMySQL were dropped; an unknown `DB_ENGINE` now raises `ImproperlyConfigured` instead of falling back to SQLite |
 | 2026-11-21 | SMS off by default | Needs paid credits and DLT registration |
 
 ## 9. Next steps
@@ -79,4 +80,4 @@ plan/               build plan
 4. Follow the README to run it on Windows
 
 ---
-_Last updated: 21 November 2026_
+_Last updated: 20 December 2026_
